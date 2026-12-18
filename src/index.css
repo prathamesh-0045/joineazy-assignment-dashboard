@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 246 247 249;
+  --surface: 255 255 255;
+  --sunken: 241 243 246;
+  --line: 226 229 234;
+  --ink: 20 24 31;
+  --muted: 88 97 110;
+  --subtle: 134 142 154;
+  --brand: 15 118 110;
+  --brand-soft: 224 242 240;
+  --on-brand: 255 255 255;
+  --ok: 21 128 61;
+  --ok-soft: 226 244 232;
+  --warn: 169 87 8;
+  --warn-soft: 253 241 220;
+  --bad: 190 34 52;
+  --bad-soft: 252 230 232;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 12 15 19;
+  --surface: 20 24 30;
+  --sunken: 27 32 39;
+  --line: 44 50 59;
+  --ink: 236 239 243;
+  --muted: 160 168 180;
+  --subtle: 115 123 135;
+  --brand: 52 196 180;
+  --brand-soft: 17 52 50;
+  --on-brand: 6 22 20;
+  --ok: 78 202 122;
+  --ok-soft: 20 50 33;
+  --warn: 240 172 72;
+  --warn-soft: 58 42 18;
+  --bad: 250 124 134;
+  --bad-soft: 64 28 33;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { font-feature-settings: 'tnum' 1, 'cv11' 1; }
+  body { @apply bg-canvas font-sans text-ink antialiased; }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
