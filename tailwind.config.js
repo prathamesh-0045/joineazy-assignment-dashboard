@@ -2,7 +2,7 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './main.jsx', './App.jsx', './src/**/*.{js,jsx}'],
   darkMode: 'class',
   theme: {
     extend: {
